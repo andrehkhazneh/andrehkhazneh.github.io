@@ -128,7 +128,7 @@ function refreshTown(force=false) {
   const quality=Math.max(0,Math.round((coverage(0)+coverage(1)+coverage(2))/3)-(town.incident&&!s.serviceLevels[0]?5:0));
   $('quality').textContent=t('جودة الحياة','Quality of life')+' · '+quality+'%';
   $('qualityBar').value=quality;
-  $('townLabel').textContent=t('المحافظة','Town Hall');
+  $('townLabel').textContent=t('المحافظ','Governor');
   const unread=town.messages.filter(m=>!m.read).length;
   $('unread').hidden=!unread; $('unread').textContent=unread;
   const body=$('townBody'); body.replaceChildren();
@@ -138,9 +138,18 @@ function refreshTown(force=false) {
       town.built=true; addNotice(income()?'grow':'rent'); advanceTown(Date.now()); save(); render();
     }); return;
   }
+  const heading=document.createElement('h3');
+  heading.textContent=t('رسائل المحافظ','Governor’s messages');
+  body.append(heading);
   for (const m of town.messages) {
     const names={rent:t('أول بيت إيجار','First rental house'),grow:t('مدخول المدينة','City income'),advice:t('خدمات المدينة','City services'),theft:t('بلاغ سرقة','Theft reported')};
-    action(body,(m.read?'':'● ')+names[m.id],()=>openNotice(m));
+    const button=action(body,names[m.id],()=>openNotice(m));
+    if (!m.read) {
+      const badge=document.createElement('span');
+      badge.textContent=t('جديدة','New');
+      badge.style.cssText='display:inline-block;margin-inline-start:.5em;background:#a52732;color:white;padding:.15em .55em;border-radius:1em;font-weight:bold';
+      button.append(' ',badge);
+    }
   }
   if(showOffer) action(body,t('عرض قرض للمخفر','View station loan'),loanOffer);
   paragraph(body,t('مدخول العقارات بالثانية: ','Rental income per second: ')+fmt(income()));
