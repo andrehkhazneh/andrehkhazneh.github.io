@@ -25,13 +25,13 @@ article,.coverage-list{background:color-mix(in srgb,var(--tint,#edf4ec) 24%,whit
 .metric{display:grid;grid-template-columns:1fr auto;align-items:center;gap:5px;font-weight:600}.metric bdi{font-variant-numeric:tabular-nums}.metric progress{width:100%;height:9px;grid-column:1/-1;accent-color:var(--meter)}.health{--meter:#23745d}.fire{--meter:#ba5e2d}.security{--meter:#426ab0}
 .game-tools,.panel-heading,.sound-row{display:flex;align-items:center;gap:8px}.panel-heading,.sound-row{justify-content:space-between}.panel-heading{margin-bottom:16px}.panel-heading h2{margin:0}.close-control{display:inline-grid;place-items:center;min-width:44px;min-height:44px;border-radius:10px;background:#e2ece5;color:#214c3e;text-decoration:none;font-size:25px}.game-tools a{padding:8px}.sound-row{padding:12px 0;border-top:1px solid #ddd}.sound-row input{width:22px;height:22px;accent-color:#226d59}#reset{margin-top:12px;border:1px solid #d8b8ae;width:100%}dialog{max-height:90dvh;overflow:auto}
 #coverageNotice{padding:12px 16px;margin:12px 0;background:#fff4de;border-inline-start:4px solid #ac691a;border-radius:12px;color:#593910;line-height:1.5}#coverageNotice ul{padding-inline-start:1.2em;margin:4px 0 0}
-#townContent input{display:block;width:100%;padding:.7rem;margin:.4rem 0 1rem;font:inherit;border:1px solid #94a99e;border-radius:8px}#townContent img,#townView img{width:100%;max-height:210px;object-fit:contain}#townBody button,#townContent button{margin:5px}#townView{background:#fffaf1;border-radius:18px;padding:16px}#unread{background:#a52732;color:white;padding:2px 6px;border-radius:12px}#title{overflow-wrap:anywhere;min-width:0}#quality{display:block;margin-top:12px}.views{grid-template-columns:repeat(3,minmax(0,1fr))}#townDialog{max-height:90dvh;overflow:auto}</style><main><header><h1 id="title">عقاراتي</h1><div class="game-tools"><button id="settings" aria-haspopup="dialog">⚙ الإعدادات</button><a id="exitGame" class="close-control" href="/#games"></a></div></header>
+#townContent input{display:block;width:100%;padding:.7rem;margin:.4rem 0 1rem;font:inherit;border:1px solid #94a99e;border-radius:8px}#townContent img,#townView img{width:100%;max-height:210px;object-fit:contain}#townBody button,#townContent button{margin:5px}#townView{background:#fffaf1;border-radius:18px;padding:16px}#unread{background:#a52732;color:white;padding:2px 6px;border-radius:12px}#title{overflow-wrap:anywhere;min-width:0}#quality{display:block;margin-top:12px}.views{grid-template-columns:repeat(3,minmax(0,1fr))}#townDialog{max-height:90dvh;overflow:auto}</style><link rel="stylesheet" href="city.css?v=19"><main><header><h1 id="title">عقاراتي</h1><div class="game-tools"><button id="settings" aria-haspopup="dialog">⚙ الإعدادات</button><a id="exitGame" class="close-control" href="/#games"></a></div></header>
 <time id="clock"><span class="date-part"><span aria-hidden="true">📅</span> <span id="weekday"></span><span id="shortDay"></span> <bdi id="numericDate" dir="ltr"></bdi></span><span class="time-part"><span aria-hidden="true">🕒</span> <bdi id="numericTime" dir="ltr"></bdi> <span id="sunMoon" aria-hidden="true"></span></span></time>
-<dialog id="panel" aria-labelledby="panelTitle"><div class="panel-heading"><h2 id="panelTitle"></h2><form method="dialog"><button class="close-control" id="closePanel">×</button></form></div><label id="languageLabel" for="lang"></label><select id="lang"><option value="ar" lang="ar">العربية</option><option value="en" lang="en">English</option></select><label class="sound-row"><span id="musicLabel"></span><input type="checkbox" role="switch" id="musicSwitch"></label>
-<label class="sound-row"><span id="effectsLabel"></span><input type="checkbox" role="switch" id="effectsSwitch"></label>
-<button id="reset"></button></dialog><section class="balance"><div class="balance-heading"><span id="cashLabel"></span><span class="population"><span aria-hidden="true">👥</span> <span id="populationLabel"></span> <bdi id="populationNumber"></bdi></span></div><div class="money-row"><strong id="money"></strong><span id="gain" class="gain" dir="ltr" aria-hidden="true"></span></div><span id="income"></span><label id="quality" for="qualityBar"></label><progress id="qualityBar" max="100"></progress></section><aside id="coverageNotice" hidden aria-labelledby="coverageTitle"><strong id="coverageTitle"></strong><ul id="coverageGaps"></ul></aside><nav class="views" aria-label="أقسام الحي"><button id="propertiesButton" aria-controls="propertiesView" aria-pressed="true">العقارات</button><button id="servicesButton" aria-controls="servicesView" aria-pressed="false">الخدمات</button><button id="townButton" aria-controls="townView"><span id="townLabel"></span> <b id="unread" hidden></b></button></nav><section id="townView" hidden><h2 id="hallTitle"></h2><img src="town-hall.webp" alt=""><div id="townBody"></div></section><dialog id="townDialog" aria-labelledby="townHeading"><h2 id="townHeading"></h2><div id="townContent"></div></dialog>
+<dialog id="panel" aria-labelledby="panelTitle"><div class="panel-heading"><h2 id="panelTitle"></h2><form method="dialog"><button class="close-control" id="closePanel">×</button></form></div><label id="languageLabel" for="lang"></label><select id="lang"><option value="ar" lang="ar">العربية</option><option value="en" lang="en">English</option></select><label class="sound-row"><span id="musicLabel"></span><input type="checkbox" role="switch" id="musicSwitch"></label><div class="sound-volume"><input type="range" min="0" max="100" id="musicVolume" aria-labelledby="musicLabel"><output id="musicPercent" for="musicVolume"></output></div>
+<label class="sound-row"><span id="effectsLabel"></span><input type="checkbox" role="switch" id="effectsSwitch"></label><div class="sound-volume"><input type="range" min="0" max="100" id="effectsVolume" aria-labelledby="effectsLabel"><output id="effectsPercent" for="effectsVolume"></output></div>
+<button id="reset"></button></dialog><section class="balance"><div class="balance-heading"><span id="cashLabel"></span><span class="population"><span aria-hidden="true">👥</span> <span id="populationLabel"></span> <bdi id="populationNumber"></bdi></span></div><div class="money-row"><strong id="money"></strong><span id="gain" class="gain" dir="ltr" aria-hidden="true"></span></div><span id="income"></span><label id="quality" for="qualityBar"></label><progress id="qualityBar" max="100"></progress></section><nav class="views" aria-label="أقسام الحي"><button id="propertiesButton" aria-controls="propertiesView" aria-pressed="true">العقارات</button><button id="servicesButton" aria-controls="servicesView" aria-pressed="false">الخدمات</button><button id="townButton" aria-controls="townView"><span id="townLabel"></span> <b id="unread" hidden></b></button></nav><section id="townView" hidden><h2 id="hallTitle"></h2><div id="hallArt"></div><div id="townBody"></div></section><dialog id="townDialog" aria-labelledby="townHeading"><h2 id="townHeading"></h2><div id="townContent"></div></dialog>
 <section id="propertiesView" aria-labelledby="propertiesButton"><div class="city" id="city"></div><p id="offline"></p><div id="cards"></div></section>
-<section id="servicesView" aria-labelledby="servicesButton" hidden><div class="city" id="serviceCity"></div><div class="coverage-list"><div class="metric health"><label for="healthMeter"><span aria-hidden="true">🏥</span> <span id="healthLabel"></span></label><bdi id="healthPercent" dir="ltr"></bdi><progress id="healthMeter" max="100"></progress></div><div class="metric fire"><label for="fireMeter"><span aria-hidden="true">🔥</span> <span id="fireLabel"></span></label><bdi id="firePercent" dir="ltr"></bdi><progress id="fireMeter" max="100"></progress></div><div class="metric security"><label for="securityMeter"><span aria-hidden="true">🛡️</span> <span id="securityLabel"></span></label><bdi id="securityPercent" dir="ltr"></bdi><progress id="securityMeter" max="100"></progress></div></div><p id="serviceSummary"></p><div id="serviceCards"></div></section><footer><small>V1.8</small></footer></main><script src="governor.js"></script><script>
+<section id="servicesView" aria-labelledby="servicesButton" hidden><div class="city" id="serviceCity"></div><div class="coverage-list"><div class="metric health"><label for="healthMeter"><span aria-hidden="true">🏥</span> <span id="healthLabel"></span></label><bdi id="healthPercent" dir="ltr"></bdi><progress id="healthMeter" max="100"></progress></div><div class="metric fire"><label for="fireMeter"><span aria-hidden="true">🔥</span> <span id="fireLabel"></span></label><bdi id="firePercent" dir="ltr"></bdi><progress id="fireMeter" max="100"></progress></div><div class="metric security"><label for="securityMeter"><span aria-hidden="true">🛡️</span> <span id="securityLabel"></span></label><bdi id="securityPercent" dir="ltr"></bdi><progress id="securityMeter" max="100"></progress></div></div><p id="serviceSummary"></p><div id="serviceCards"></div></section><footer><small>V1.9</small></footer></main><script src="daylight.js?v=19"></script><script src="governor.js?v=19"></script><script>
 const P=[['house','بيت إيجار','Rental house',0,1,5,60],['flat','عمارة سكنية','Apartments',500,5,3,750],['shop','محل تجاري','Shop',2000,15,3,3000],['hotel','فندق','Hotel',10000,60,3,15000]], key='ak-real-estate-v1';const fresh=()=>({money:0,serviceLevels:[0,0,0],levels:[0,0,0,0],time:Date.now(),clockStart:Date.now(),lang:'ar'});let s=fresh();try{let v=JSON.parse(localStorage.getItem(key));if(v&&Number.isFinite(v.money)&&v.money>=0&&Array.isArray(v.levels)&&v.levels.length===4&&v.levels.every((x,i)=>Number.isInteger(x)&&x>=0&&x<=P[i][5])&&Number.isFinite(v.time))s=v}catch(e){}if (!Number.isFinite(s.clockStart)) s.clockStart = Date.now();
 const $=id=>document.getElementById(id),ar=()=>s.lang!=='en',t=(a,b)=>ar()?a:b,fmt=n=>Math.floor(n).toLocaleString('en-US')+' $',income=()=>P.reduce((a,p,i)=>a+p[4]*s.levels[i],0),cost=i=>s.levels[i]===0?P[i][3]:Math.round(P[i][6]*1.8**(s.levels[i]-1));const services = [
   {id:'police', names:['مخفر الشرطة','Police station'], prices:[2500,7500,18000], fees:[250,650,1400], capacity:[60,150,300]},
@@ -66,7 +66,26 @@ const music = new Audio();
 music.preload = 'none';
 music.src = 'game-music.mp3';
 music.loop = true;
-music.volume = 0.32;
+s.musicVolume ??= 18;
+s.effectsVolume ??= 80;
+music.volume = s.musicVolume/100;
+let lastPreview = -Infinity;
+for (const channel of ['music','effects']) {
+  $(channel+'Volume').oninput = e => {
+    const value=e.target.valueAsNumber;
+    s[channel+'Volume']=value;
+    $(channel+'Percent').value=value+'%';
+    if(channel==='music') {
+      music.volume=value/100;
+      interacted=true;
+      syncMusic();
+    } else if(performance.now()-lastPreview>140) {
+      lastPreview=performance.now();
+      buildingSound(false);
+    }
+    save();
+  };
+}
 let interacted = false;
 function syncMusic() {
   if (interacted && s.musicEnabled && !document.hidden) {
@@ -82,7 +101,7 @@ window.addEventListener('pageshow', syncMusic);
 let audioContext;
 function buildingSound(upgrade) {
   const Context = window.AudioContext || window.webkitAudioContext;
-  if (!s.effectsEnabled || !Context) return;
+  if (!s.effectsEnabled || !s.effectsVolume || !Context) return;
   audioContext ??= new Context();
   audioContext.resume().then(() => {
     if (!s.effectsEnabled || document.hidden) return;
@@ -93,7 +112,7 @@ function buildingSound(upgrade) {
       const gain = audioContext.createGain();
       tone.frequency.value = pitch;
       gain.gain.setValueAtTime(0.001,start);
-      gain.gain.exponentialRampToValueAtTime(0.09,start+0.01);
+      gain.gain.exponentialRampToValueAtTime(0.32*s.effectsVolume/100,start+0.01);
       gain.gain.exponentialRampToValueAtTime(0.001,start+0.19);
       tone.connect(gain).connect(audioContext.destination);
       tone.start(start);
@@ -122,6 +141,7 @@ const lightStops = [
   [24,'#182641','#464364','#364b53','#cbd4e0']
 ];
 function updateLighting(hour) {
+  applyCityLight(hour);
   const end = lightStops.findIndex(stop => stop[0] > hour);
   const a = lightStops[end-1], b = lightStops[end];
   const fraction = (hour-a[0])/(b[0]-a[0]);
@@ -177,7 +197,7 @@ function renderServices() {
     image.alt = name;
     const skyline = image.cloneNode();
     if (!level) skyline.className = 'locked';
-    city.append(skyline);
+    city.append(buildingSprite(skyline, level));
     const card = document.createElement('article');
     const info = document.createElement('div');
     const badge = document.createElement('span');
@@ -212,30 +232,12 @@ function renderServices() {
       buildingSound(level > 0);
       render();
     };
-    card.append(image,info,button);
+    card.append(buildingSprite(image,level),info,button);
     cards.append(card);
   });
 }
-function renderCoverageNotice() {
-  const list = $('coverageGaps');
-  list.replaceChildren();
-  const population = residents();
-  const labels = [t('الأمن','Police'), t('الإطفاء','Fire protection'), t('الرعاية الصحية','Healthcare')];
-  services.forEach((service,i) => {
-    const level = s.serviceLevels[i];
-    const uncovered = population - (service.capacity[level-1] || 0);
-    if (uncovered <= 0) return;
-    const row = document.createElement('li');
-    const action = level ? t('طوّر ', 'Upgrade the ') : t('ابنِ ', 'Build the ');
-    row.textContent = labels[i] + ' · ' + t('عدد السكان خارج التغطية: ', 'Residents without coverage: ') + uncovered +
-      ' — ' + action + service.names[ar() ? 0 : 1];
-    list.append(row);
-  });
-  $('coverageTitle').textContent = t('تنبيه: خدمات ناقصة في الحي','Neighborhood service gaps');
-  $('coverageNotice').hidden = list.childElementCount === 0 || !s.town.built || !s.town.messages.some(m=>m.id==='advice');
-}
 function render(){townRenderKey='';
-  renderCoverageNotice();
+
   $('propertiesButton').textContent = t('العقارات', 'Properties');
   $('servicesButton').textContent = t('الخدمات', 'Services');
   document.querySelector('.views').setAttribute('aria-label', t('أقسام الحي', 'Neighborhood sections'));
@@ -262,9 +264,10 @@ $('exitGame').title=t('العودة إلى الألعاب','Return to games');
 $('closePanel').setAttribute('aria-label',t('إغلاق الإعدادات','Close settings'));
 $('musicLabel').textContent=t('الموسيقى','Music');
 $('effectsLabel').textContent=t('المؤثرات الصوتية','Sound effects');
+for(const channel of ['music','effects']) { $(channel+'Volume').value=s[channel+'Volume']; $(channel+'Percent').value=s[channel+'Volume']+'%'; }
 $('musicSwitch').checked=s.musicEnabled;
 $('effectsSwitch').checked=s.effectsEnabled;
-$('lang').value=ar()?'ar':'en';$('cashLabel').textContent=t('الرصيد المتاح','Available balance');$('reset').textContent=t('إعادة اللعبة من البداية','Restart game');$('offline').textContent=offline>=1?t('أرباح الغياب: ','Offline earnings: ')+fmt(offline):'';$('city').replaceChildren();$('cards').replaceChildren();P.forEach((p,i)=>{let l=s.levels[i],src=('fitted/'+p[0])+Math.max(1,l)+'.png',img=new Image();img.src=src;img.alt=p[ar()?1:2];if(!l)img.className='locked';$('city').append(img);let card=document.createElement('article'),pic=new Image();pic.src=src;pic.alt=img.alt;let info=document.createElement('div');let title=document.createElement('b');title.textContent=img.alt;let sub=document.createElement('small');if (l) {
+$('lang').value=ar()?'ar':'en';$('cashLabel').textContent=t('الرصيد المتاح','Available balance');$('reset').textContent=t('إعادة اللعبة من البداية','Restart game');$('offline').textContent=offline>=1?t('أرباح الغياب: ','Offline earnings: ')+fmt(offline):'';$('city').replaceChildren();$('cards').replaceChildren();P.forEach((p,i)=>{let l=s.levels[i],src=('fitted/'+p[0])+Math.max(1,l)+'.png',img=new Image();img.src=src;img.alt=p[ar()?1:2];if(!l)img.className='locked';$('city').append(buildingSprite(img,l));let card=document.createElement('article'),pic=new Image();pic.src=src;pic.alt=img.alt;let info=document.createElement('div');let title=document.createElement('b');title.textContent=img.alt;let sub=document.createElement('small');if (l) {
   const level = document.createElement('span');
   level.className = 'level';
   level.textContent = t('المستوى ', 'Level ') + l;
@@ -277,13 +280,13 @@ $('lang').value=ar()?'ar':'en';$('cashLabel').textContent=t('الرصيد الم
 } else {
   sub.textContent = t('غير مملوك','Not owned');
 }
-info.append(title,sub);let btn=document.createElement('button');btn.id='buy'+i;if(l===p[5])btn.className='crowned';btn.onclick=()=>{tick();let c=cost(i);if(s.levels[i]<p[5]&&s.money>=c){s.money-=c;s.levels[i]++;advanceTown(Date.now());save();render();buildingSound(l > 0)}};card.append(pic,info,btn);$('cards').append(card)});refresh()}function refresh(){updateClock();refreshTown();
+info.append(title,sub);let btn=document.createElement('button');btn.id='buy'+i;if(l===p[5])btn.className='crowned';btn.onclick=()=>{tick();let c=cost(i);if(s.levels[i]<p[5]&&s.money>=c){s.money-=c;s.levels[i]++;advanceTown(Date.now());save();render();buildingSound(l > 0)}};card.append(buildingSprite(pic,l),info,btn);$('cards').append(card)});refresh()}function refresh(){updateClock();refreshTown();
 services.forEach((service,i) => {
   const level = s.serviceLevels[i];
   $('serviceBuy'+i).disabled = !s.town.built || level === 3 || s.money < service.prices[level];
 });$('money').textContent=fmt(s.money);$('income').textContent=t('الدخل: ','Income: ')+fmt(income())+t(' / ثانية',' / sec');P.forEach((p,i)=>{let b=$('buy'+i),l=s.levels[i];b.disabled=!s.town.built||l>=p[5]||s.money<cost(i);b.textContent=l>=p[5]?'👑 '+t('أقصى مستوى','Max level'):(i===0&&!l?t('بناء مجانا','Build for free'):t(l?'تطوير':'شراء',l?'Upgrade':'Buy'))+' · '+fmt(cost(i))})}$('settings').onclick=()=>$('panel').showModal();
-$('lang').onchange=()=>{s.lang=$('lang').value;save();render()};$('reset').onclick=()=>{if(confirm(t('حذف كل التقدم؟','Delete all progress?'))){const {lang,musicEnabled,effectsEnabled}=s;
-s={...fresh(),lang,musicEnabled,effectsEnabled};
+$('lang').onchange=()=>{s.lang=$('lang').value;save();render()};$('reset').onclick=()=>{if(confirm(t('حذف كل التقدم؟','Delete all progress?'))){const {lang,musicEnabled,effectsEnabled,musicVolume,effectsVolume}=s;
+s={...fresh(),lang,musicEnabled,effectsEnabled,musicVolume,effectsVolume};
 initTown(); offline=0;
 selectView(false);
 save();
@@ -300,3 +303,4 @@ setInterval(() => {
     {opacity:0, transform:'translateY(-16px)'}
   ], {duration:900, easing:'ease-out'});
 },1000);addEventListener('pagehide',()=>{tick();save()});document.addEventListener('visibilitychange',()=>{tick();save();refresh()});</script></html>
+

@@ -13,7 +13,7 @@ function messageText(id) {
     rent: ['أول بيت إيجار مجاني. افتح العقارات وابنيه ليبلش مدخول المدينة.', 'Build your free first rental house in Properties to start earning rent.'],
     grow: ['صار لمدينتك مدخول. تطوير البيوت بيزيد الإيجار، فراقب تغطية الخدمات مع زيادة السكان.', 'Your city earns rent. Upgrading homes increases income. Keep an eye on coverage as the population grows.'],
     advice: ['عنا دورية شرطة وفريق إطفاء وإسعاف ومشفى صغير. تغطيتهم محدودة، وتوسيع الخدمات بيرفع جودة الحياة.', 'A patrol, fire crew, ambulance and small hospital cover a small part of town. Expand services to improve quality of life.'],
-    theft: ['وصل بلاغ عن سرقة محل بالحي. انخفضت جودة الحياة. بناء مخفر بيحسّن الأمن، وإذا الرصيد ما بكفي فيك تموّل الفرق من دار المحافظة.', 'A neighborhood shop reported a theft. Quality of life fell. Build a police station to restore safety. Town Hall can finance the shortfall.']
+    theft: ['وصلني بلاغ عن سرقة محل بالحي. انخفضت جودة الحياة. توسيع تغطية الشرطة بيحسّن الأمن، وإذا الرصيد ما بكفي فيك تموّل الفرق من دار المحافظة.', 'I received a theft report from a neighborhood shop. Quality of life fell. Expand police coverage to restore safety. Town Hall can finance the shortfall.']
   };
   return messages[id][ar()?0:1];
 }
@@ -37,19 +37,43 @@ function morning(day) {
   }
   s.town.receipts = {day,upkeep,payment,interest};
 }
+function cityNeeds(day) {
+  const town=s.town;
+  if (!town.built || !income() || day-(town.incomeDay ?? day)<3) return [];
+  const population=residents();
+  const thresholds=[24,40,32];
+  return services.map((service,i)=>{
+    const level=s.serviceLevels[i];
+    const theft=i===0 && town.incident && level===0;
+    const affordableUpkeep=service.fees[level] <= income()*dayLength/1000*0.6;
+    const needed=theft || (population>=thresholds[i] && coverage(i)<80);
+    return {i,level,needed:needed && level<3 && affordableUpkeep,
+      priority:(theft?1000:0)+(100-coverage(i))*population/thresholds[i]};
+  }).filter(item=>item.needed).sort((a,b)=>b.priority-a.priority);
+}
 function advanceTown(end) {
-  const town = s.town;
+  const town=s.town;
   if (!town.built || !income()) return;
-  town.incomeDay ??= townDay(end);
+  const day=townDay(end);
+  town.incomeDay ??= day;
   addNotice('grow');
-  const age = townDay(end) - town.incomeDay;
-  if (age >= 1) addNotice('advice');
-  if (age >= 3 && !s.serviceLevels[0] && !town.incident) {
-    town.incident = true;
+  const age=day-town.incomeDay;
+  if (age>=1) addNotice('advice');
+  if (age>=3 && s.levels[2]>0 && residents()>=8 && coverage(0)<50 && !town.incident) {
+    town.incident=true;
+    town.incidentLevel=s.serviceLevels[0];
     addNotice('theft');
+  }
+  const need=cityNeeds(day)[0];
+  if (need && !(need.i===0 && town.incident && !need.level)) {
+    const id='service-'+need.i+'-'+need.level;
+    if (!town.messages.some(m=>m.id===id)) {
+      town.messages.unshift({id,service:need.i,level:need.level,population:residents(),coverage:coverage(need.i),read:false});
+    }
   }
 }
 function civicDialog(title) {
+  $('townDialog').classList.remove('letter');
   const box = $('townContent');
   box.replaceChildren();
   $('townHeading').textContent = title;
@@ -89,43 +113,89 @@ function setupTown() {
     });
   }
 }
-function openNotice(m) {
-  const box=civicDialog(t('رسالة من نبيل منصور','Message from Nabil Mansour'));
-  paragraph(box,messageText(m.id));
-  $('townDialog').onclose=()=>{m.read=true; $('townDialog').onclose=null; save(); refreshTown(true)};
-  if(m.id==='rent') action(box,t('إلى العقارات','Go to Properties'),()=>{$('townDialog').close(); selectView(false)});
-  action(box,t('إغلاق','Close'),()=>$('townDialog').close());
+function portrait() {
+  const img=new Image();
+  img.src='nabil.webp'; img.alt=''; img.className='portrait';
+  return img;
 }
-function deficit() {return Math.max(0,Math.ceil(services[0].prices[0]-s.money))}
-function loanOffer() {
-  tick();
-  const box=civicDialog(t('تمويل بناء المخفر','Finance the police station'));
-  paragraph(box,t('المبلغ الناقص حاليا: ','Current shortfall: ')+fmt(deficit()));
-  paragraph(box,t('البنك بيموّل الفرق وقت الموافقة وبيتبنى المخفر فورا. القسط تلقائي الساعة ٨ صباحا بعد تشغيل الخدمات، وبحد أقصى ربع دخل اليوم. الفائدة مرة واحدة على الباقي بعد انتهاء المهلة.','The bank finances the shortfall at acceptance and builds the station immediately. Payments come from available funds at 8 AM after upkeep, capped at a quarter of daily income. Interest applies once to the unpaid balance after the term.'));
-  for (const [days,rate] of [[5,0.01],[10,0.02]]) {
-    action(box,days+t(' أيام · قسط حتى ',' days · payment up to ')+fmt(Math.ceil(deficit()/days))+' · '+rate*100+'%',()=>{
-      tick();
-      if (!s.serviceLevels[0] && !s.town.loan?.balance) {
-        const amount=deficit();
-        s.money+=amount-services[0].prices[0];
-        s.serviceLevels[0]=1;
-        if(amount) s.town.loan={balance:amount,installment:Math.ceil(amount/days),rate,due:townDay(s.time)+days};
-        save(); buildingSound(false);
-      }
-      $('townDialog').close(); render();
+function serviceName(i) {return services[i].names[ar()?0:1]}
+function openNotice(m) {
+  const box=civicDialog(t('رسالة من المحافظ نبيل منصور','A letter from Governor Nabil Mansour'));
+  $('townDialog').classList.add('letter');
+  box.append(portrait());
+  const i=m.id==='theft'?0:m.service;
+  if(m.service!==undefined) {
+    paragraph(box,t('وقت كتبتلك هالرسالة كان عنا '+m.population+' ساكن وتغطية '+serviceName(i)+' كانت '+m.coverage+'٪. بنصحك '+(m.level?'بتطوير ':'ببناء ')+serviceName(i)+' حتى نوصل لخدمة عدد أكبر من السكان.',
+      'When I wrote this, our '+m.population+' residents had '+m.coverage+'% coverage from the '+serviceName(i)+'. I recommend '+(m.level?'upgrading':'building')+' it to serve more residents.'));
+  } else paragraph(box,messageText(m.id));
+  const speech=window.speechSynthesis;
+  if(speech && window.SpeechSynthesisUtterance) {
+    const words=box.querySelector('p').textContent;
+    action(box,t('اسمع الرسالة','Listen to letter'),()=>{
+      speech.cancel();
+      const line=new SpeechSynthesisUtterance(words);
+      line.lang=ar()?'ar':'en';
+      speech.speak(line);
     });
   }
-  action(box,t('لاحقا','Later'),()=>$('townDialog').close());
+  function finish() {
+    if(speech) speech.cancel();
+    m.read=true; save(); refreshTown(true);
+    $('townDialog').removeEventListener('close',finish);
+  }
+  $('townDialog').addEventListener('close',finish);
+  if (m.id==='rent') action(box,t('إلى العقارات','Go to Properties'),()=>{$('townDialog').close();selectView(false)});
+  if(i!==undefined) {
+    action(box,t('عرض ','View ')+serviceName(i),()=>{
+      $('townDialog').close(); selectView(true);
+      const card=$('serviceBuy'+i).closest('article');
+      card.tabIndex=-1; card.focus(); card.scrollIntoView({block:'center'});
+    });
+    if(financeAvailable(i)) action(box,t('شوف شروط القرض','View loan terms'),()=>{
+      finish(); loanOffer(i);
+    });
+  }
+  action(box,t('إغلاق','Close'),()=>$('townDialog').close());
+}
+function shortfall(i) {
+  return Math.max(0,Math.ceil(services[i].prices[s.serviceLevels[i]]-s.money));
+}
+function financeAvailable(i) {
+  return !s.town.loan?.balance && cityNeeds(townDay(s.time)).some(n=>n.i===i) && shortfall(i)>0;
+}
+function loanOffer(i) {
+  tick();
+  const level=s.serviceLevels[i];
+  const box=civicDialog(t('تمويل ','Finance ')+serviceName(i));
+  const amount=shortfall(i);
+  paragraph(box,t('المبلغ الناقص حاليّاً ','Current shortfall ')+fmt(amount));
+  paragraph(box,t('البنك بيموّل الفرق عند الموافقة. الدفعة الساعة ٨ صباحاً بعد رسوم التشغيل، بحد أقصى ربع دخل اليوم. إذا بقي دين بعد المهلة، بتنضاف الفائدة مرة واحدة على المتبقي.',
+    'The bank finances the shortfall at acceptance. Payments run at 8 AM after upkeep, up to a quarter of daily rent. Interest applies once to the unpaid balance after the term.'));
+  for(const [days,rate] of [[5,0.01],[10,0.02]]) {
+    const cap=Math.min(Math.ceil(amount/days),Math.ceil(income()*dayLength/1000*0.25));
+    action(box,t('أوافق · ','Accept · ')+days+t(' أيام · قسط حتى ',' days · payment up to ')+fmt(cap)+' · '+rate*100+'%',()=>{
+      tick();
+      if(s.serviceLevels[i]===level && financeAvailable(i) && shortfall(i)<=amount) {
+        const principal=shortfall(i);
+        s.money+=principal-services[i].prices[level];
+        s.serviceLevels[i]++;
+        s.town.loan={service:i,balance:principal,installment:Math.ceil(principal/days),rate,due:townDay(s.time)+days};
+        save();buildingSound(level>0);
+      }
+      $('townDialog').close();render();
+    });
+  }
+  action(box,t('لاحقاً','Later'),()=>$('townDialog').close());
 }
 let townRenderKey='';
 function refreshTown(force=false) {
   const town=s.town;
-  const showOffer=town.incident && !s.serviceLevels[0] && deficit()>0;
-  const key=JSON.stringify([town,s.lang,s.serviceLevels,residents(),showOffer]);
+  const offers=cityNeeds(townDay(s.time)).filter(n=>financeAvailable(n.i));
+  const key=JSON.stringify([town,s.lang,s.serviceLevels,residents(),offers.map(n=>n.i)]);
   if (!force && key===townRenderKey) return;
   townRenderKey=key;
   $('title').textContent=town.name || (town.stage==='done'?t('مدينتي','My City'):t('عقاراتي','My Properties'));
-  const quality=Math.max(0,Math.round((coverage(0)+coverage(1)+coverage(2))/3)-(town.incident&&!s.serviceLevels[0]?5:0));
+  const quality=Math.max(0,Math.round((coverage(0)+coverage(1)+coverage(2))/3)-(town.incident && s.serviceLevels[0]<=(town.incidentLevel ?? 0)?5:0));
   $('quality').textContent=t('جودة الحياة','Quality of life')+' · '+quality+'%';
   $('qualityBar').value=quality;
   $('townLabel').textContent=t('المحافظ','Governor');
@@ -133,6 +203,12 @@ function refreshTown(force=false) {
   $('unread').hidden=!unread; $('unread').textContent=unread;
   const body=$('townBody'); body.replaceChildren();
   $('hallTitle').textContent=t('دار المحافظة','Town Hall');
+  const art=$('hallArt');
+  if(art.dataset.built!==String(town.built)) {
+    const hall=new Image(); hall.src='town-hall.webp';hall.alt='';
+    art.replaceChildren(buildingSprite(hall,town.built));
+    art.dataset.built=String(town.built);
+  }
   if (!town.built) {
     action(body,t('بناء مجانا','Build for free'),()=>{
       town.built=true; addNotice(income()?'grow':'rent'); advanceTown(Date.now()); save(); render();
@@ -143,15 +219,18 @@ function refreshTown(force=false) {
   body.append(heading);
   for (const m of town.messages) {
     const names={rent:t('أول بيت إيجار','First rental house'),grow:t('مدخول المدينة','City income'),advice:t('خدمات المدينة','City services'),theft:t('بلاغ سرقة','Theft reported')};
-    const button=action(body,names[m.id],()=>openNotice(m));
+    const title=m.service===undefined?names[m.id]:t('حاجة المدينة إلى ','City needs: ')+serviceName(m.service);
+    const button=action(body,title,()=>openNotice(m));
+    button.className='mail';
+    button.prepend(portrait());
     if (!m.read) {
       const badge=document.createElement('span');
       badge.textContent=t('جديدة','New');
-      badge.style.cssText='display:inline-block;margin-inline-start:.5em;background:#a52732;color:white;padding:.15em .55em;border-radius:1em;font-weight:bold';
+      badge.className='new-mail';
       button.append(' ',badge);
     }
   }
-  if(showOffer) action(body,t('عرض قرض للمخفر','View station loan'),loanOffer);
+  for(const need of offers) action(body,t('شروط قرض ','Loan terms · ')+serviceName(need.i),()=>loanOffer(need.i));
   paragraph(body,t('مدخول العقارات بالثانية: ','Rental income per second: ')+fmt(income()));
   if(town.loan) paragraph(body,t('المتبقي من القرض: ','Loan balance: ')+fmt(town.loan.balance));
   if(town.receipts) {
@@ -160,3 +239,4 @@ function refreshTown(force=false) {
     if(town.receipts.interest) paragraph(body,t('فائدة التأخير: ','Overdue interest: ')+fmt(town.receipts.interest));
   }
 }
+
