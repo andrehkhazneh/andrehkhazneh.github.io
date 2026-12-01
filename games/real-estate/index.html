@@ -24,13 +24,14 @@ article,.coverage-list{background:color-mix(in srgb,var(--tint,#edf4ec) 24%,whit
 .coverage-list{border-radius:16px;padding:14px;margin:12px 0;display:grid;gap:12px}
 .metric{display:grid;grid-template-columns:1fr auto;align-items:center;gap:5px;font-weight:600}.metric bdi{font-variant-numeric:tabular-nums}.metric progress{width:100%;height:9px;grid-column:1/-1;accent-color:var(--meter)}.health{--meter:#23745d}.fire{--meter:#ba5e2d}.security{--meter:#426ab0}
 .game-tools,.panel-heading,.sound-row{display:flex;align-items:center;gap:8px}.panel-heading,.sound-row{justify-content:space-between}.panel-heading{margin-bottom:16px}.panel-heading h2{margin:0}.close-control{display:inline-grid;place-items:center;min-width:44px;min-height:44px;border-radius:10px;background:#e2ece5;color:#214c3e;text-decoration:none;font-size:25px}.game-tools a{padding:8px}.sound-row{padding:12px 0;border-top:1px solid #ddd}.sound-row input{width:22px;height:22px;accent-color:#226d59}#reset{margin-top:12px;border:1px solid #d8b8ae;width:100%}dialog{max-height:90dvh;overflow:auto}
+#coverageNotice{padding:12px 16px;margin:12px 0;background:#fff4de;border-inline-start:4px solid #ac691a;border-radius:12px;color:#593910;line-height:1.5}#coverageNotice ul{padding-inline-start:1.2em;margin:4px 0 0}
 </style><main><header><h1 id="title">عقاراتي</h1><div class="game-tools"><button id="settings" aria-haspopup="dialog">⚙ الإعدادات</button><a id="exitGame" class="close-control" href="/#games"></a></div></header>
 <time id="clock"><span class="date-part"><span aria-hidden="true">📅</span> <span id="weekday"></span><span id="shortDay"></span> <bdi id="numericDate" dir="ltr"></bdi></span><span class="time-part"><span aria-hidden="true">🕒</span> <bdi id="numericTime" dir="ltr"></bdi> <span id="sunMoon" aria-hidden="true"></span></span></time>
 <dialog id="panel" aria-labelledby="panelTitle"><div class="panel-heading"><h2 id="panelTitle"></h2><form method="dialog"><button class="close-control" id="closePanel">×</button></form></div><label id="languageLabel" for="lang"></label><select id="lang"><option value="ar" lang="ar">العربية</option><option value="en" lang="en">English</option></select><label class="sound-row"><span id="musicLabel"></span><input type="checkbox" role="switch" id="musicSwitch"></label>
 <label class="sound-row"><span id="effectsLabel"></span><input type="checkbox" role="switch" id="effectsSwitch"></label>
-<button id="reset"></button></dialog><section class="balance"><div class="balance-heading"><span id="cashLabel"></span><span class="population"><span aria-hidden="true">👥</span> <span id="populationLabel"></span> <bdi id="populationNumber"></bdi></span></div><div class="money-row"><strong id="money"></strong><span id="gain" class="gain" dir="ltr" aria-hidden="true"></span></div><span id="income"></span></section><nav class="views" aria-label="أقسام الحي"><button id="propertiesButton" aria-controls="propertiesView" aria-pressed="true">العقارات</button><button id="servicesButton" aria-controls="servicesView" aria-pressed="false">الخدمات</button></nav>
+<button id="reset"></button></dialog><section class="balance"><div class="balance-heading"><span id="cashLabel"></span><span class="population"><span aria-hidden="true">👥</span> <span id="populationLabel"></span> <bdi id="populationNumber"></bdi></span></div><div class="money-row"><strong id="money"></strong><span id="gain" class="gain" dir="ltr" aria-hidden="true"></span></div><span id="income"></span></section><aside id="coverageNotice" hidden aria-labelledby="coverageTitle"><strong id="coverageTitle"></strong><ul id="coverageGaps"></ul></aside><nav class="views" aria-label="أقسام الحي"><button id="propertiesButton" aria-controls="propertiesView" aria-pressed="true">العقارات</button><button id="servicesButton" aria-controls="servicesView" aria-pressed="false">الخدمات</button></nav>
 <section id="propertiesView" aria-labelledby="propertiesButton"><div class="city" id="city"></div><p id="offline"></p><div id="cards"></div></section>
-<section id="servicesView" aria-labelledby="servicesButton" hidden><div class="city" id="serviceCity"></div><div class="coverage-list"><div class="metric health"><label for="healthMeter"><span aria-hidden="true">🏥</span> <span id="healthLabel"></span></label><bdi id="healthPercent" dir="ltr"></bdi><progress id="healthMeter" max="100"></progress></div><div class="metric fire"><label for="fireMeter"><span aria-hidden="true">🔥</span> <span id="fireLabel"></span></label><bdi id="firePercent" dir="ltr"></bdi><progress id="fireMeter" max="100"></progress></div><div class="metric security"><label for="securityMeter"><span aria-hidden="true">🛡️</span> <span id="securityLabel"></span></label><bdi id="securityPercent" dir="ltr"></bdi><progress id="securityMeter" max="100"></progress></div></div><p id="serviceSummary"></p><div id="serviceCards"></div></section><footer><small>V1.6</small></footer></main><script>
+<section id="servicesView" aria-labelledby="servicesButton" hidden><div class="city" id="serviceCity"></div><div class="coverage-list"><div class="metric health"><label for="healthMeter"><span aria-hidden="true">🏥</span> <span id="healthLabel"></span></label><bdi id="healthPercent" dir="ltr"></bdi><progress id="healthMeter" max="100"></progress></div><div class="metric fire"><label for="fireMeter"><span aria-hidden="true">🔥</span> <span id="fireLabel"></span></label><bdi id="firePercent" dir="ltr"></bdi><progress id="fireMeter" max="100"></progress></div><div class="metric security"><label for="securityMeter"><span aria-hidden="true">🛡️</span> <span id="securityLabel"></span></label><bdi id="securityPercent" dir="ltr"></bdi><progress id="securityMeter" max="100"></progress></div></div><p id="serviceSummary"></p><div id="serviceCards"></div></section><footer><small>V1.7</small></footer></main><script>
 const P=[['house','بيت إيجار','Rental house',0,1,5,60],['flat','عمارة سكنية','Apartments',500,5,3,750],['shop','محل تجاري','Shop',2000,15,3,3000],['hotel','فندق','Hotel',10000,60,3,15000]], key='ak-real-estate-v1';const fresh=()=>({money:0,serviceLevels:[0,0,0],levels:[1,0,0,0],time:Date.now(),clockStart:Date.now(),lang:'ar'});let s=fresh();try{let v=JSON.parse(localStorage.getItem(key));if(v&&Number.isFinite(v.money)&&v.money>=0&&Array.isArray(v.levels)&&v.levels.length===4&&v.levels.every((x,i)=>Number.isInteger(x)&&x>=0&&x<=P[i][5])&&v.levels[0]>=1&&Number.isFinite(v.time))s=v}catch(e){}if (!Number.isFinite(s.clockStart)) s.clockStart = Date.now();
 const $=id=>document.getElementById(id),ar=()=>s.lang!=='en',t=(a,b)=>ar()?a:b,fmt=n=>Math.floor(n).toLocaleString('en-US')+' $',income=()=>P.reduce((a,p,i)=>a+p[4]*s.levels[i],0),cost=i=>s.levels[i]===0?P[i][3]:Math.round(P[i][6]*1.8**(s.levels[i]-1));const services = [
   {id:'police', names:['مخفر الشرطة','Police station'], prices:[2500,7500,18000], fees:[250,650,1400], capacity:[60,150,300]},
@@ -206,7 +207,26 @@ function renderServices() {
     cards.append(card);
   });
 }
+function renderCoverageNotice() {
+  const list = $('coverageGaps');
+  list.replaceChildren();
+  const population = residents();
+  const labels = [t('الأمن','Police'), t('الإطفاء','Fire protection'), t('الرعاية الصحية','Healthcare')];
+  services.forEach((service,i) => {
+    const level = s.serviceLevels[i];
+    const uncovered = population - (service.capacity[level-1] || 0);
+    if (uncovered <= 0) return;
+    const row = document.createElement('li');
+    const action = level ? t('طوّر ', 'Upgrade the ') : t('ابنِ ', 'Build the ');
+    row.textContent = labels[i] + ' · ' + t('عدد السكان خارج التغطية: ', 'Residents without coverage: ') + uncovered +
+      ' — ' + action + service.names[ar() ? 0 : 1];
+    list.append(row);
+  });
+  $('coverageTitle').textContent = t('تنبيه: خدمات ناقصة في الحي','Neighborhood service gaps');
+  $('coverageNotice').hidden = list.childElementCount === 0;
+}
 function render(){
+  renderCoverageNotice();
   $('propertiesButton').textContent = t('العقارات', 'Properties');
   $('servicesButton').textContent = t('الخدمات', 'Services');
   document.querySelector('.views').setAttribute('aria-label', t('أقسام الحي', 'Neighborhood sections'));
