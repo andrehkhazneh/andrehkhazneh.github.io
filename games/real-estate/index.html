@@ -23,11 +23,14 @@ article,.coverage-list{background:color-mix(in srgb,var(--tint,#edf4ec) 24%,whit
 .population{border:1px solid #ffffff50;border-radius:30px;padding:5px 10px;font-size:.95rem;color:#fff;background:#ffffff12}.population bdi{font-weight:bold;font-variant-numeric:tabular-nums}
 .coverage-list{border-radius:16px;padding:14px;margin:12px 0;display:grid;gap:12px}
 .metric{display:grid;grid-template-columns:1fr auto;align-items:center;gap:5px;font-weight:600}.metric bdi{font-variant-numeric:tabular-nums}.metric progress{width:100%;height:9px;grid-column:1/-1;accent-color:var(--meter)}.health{--meter:#23745d}.fire{--meter:#ba5e2d}.security{--meter:#426ab0}
-</style><main><header><h1 id="title">عقاراتي</h1><button id="settings" aria-haspopup="dialog">⚙ الإعدادات</button></header>
+.game-tools,.panel-heading,.sound-row{display:flex;align-items:center;gap:8px}.panel-heading,.sound-row{justify-content:space-between}.panel-heading{margin-bottom:16px}.panel-heading h2{margin:0}.close-control{display:inline-grid;place-items:center;min-width:44px;min-height:44px;border-radius:10px;background:#e2ece5;color:#214c3e;text-decoration:none;font-size:25px}.game-tools a{padding:8px}.sound-row{padding:12px 0;border-top:1px solid #ddd}.sound-row input{width:22px;height:22px;accent-color:#226d59}#reset{margin-top:12px;border:1px solid #d8b8ae;width:100%}dialog{max-height:90dvh;overflow:auto}
+</style><main><header><h1 id="title">عقاراتي</h1><div class="game-tools"><button id="settings" aria-haspopup="dialog">⚙ الإعدادات</button><a id="exitGame" class="close-control" href="/#games"></a></div></header>
 <time id="clock"><span class="date-part"><span aria-hidden="true">📅</span> <span id="weekday"></span><span id="shortDay"></span> <bdi id="numericDate" dir="ltr"></bdi></span><span class="time-part"><span aria-hidden="true">🕒</span> <bdi id="numericTime" dir="ltr"></bdi> <span id="sunMoon" aria-hidden="true"></span></span></time>
-<dialog id="panel" aria-labelledby="panelTitle"><h2 id="panelTitle"></h2><label id="languageLabel" for="lang"></label><select id="lang"><option value="ar" lang="ar">العربية</option><option value="en" lang="en">English</option></select><form method="dialog"><button id="done"></button></form></dialog><section class="balance"><div class="balance-heading"><span id="cashLabel"></span><span class="population"><span aria-hidden="true">👥</span> <span id="populationLabel"></span> <bdi id="populationNumber"></bdi></span></div><div class="money-row"><strong id="money"></strong><span id="gain" class="gain" dir="ltr" aria-hidden="true"></span></div><span id="income"></span></section><nav class="views" aria-label="أقسام الحي"><button id="propertiesButton" aria-controls="propertiesView" aria-pressed="true">العقارات</button><button id="servicesButton" aria-controls="servicesView" aria-pressed="false">الخدمات</button></nav>
+<dialog id="panel" aria-labelledby="panelTitle"><div class="panel-heading"><h2 id="panelTitle"></h2><form method="dialog"><button class="close-control" id="closePanel">×</button></form></div><label id="languageLabel" for="lang"></label><select id="lang"><option value="ar" lang="ar">العربية</option><option value="en" lang="en">English</option></select><label class="sound-row"><span id="musicLabel"></span><input type="checkbox" role="switch" id="musicSwitch"></label>
+<label class="sound-row"><span id="effectsLabel"></span><input type="checkbox" role="switch" id="effectsSwitch"></label>
+<button id="reset"></button></dialog><section class="balance"><div class="balance-heading"><span id="cashLabel"></span><span class="population"><span aria-hidden="true">👥</span> <span id="populationLabel"></span> <bdi id="populationNumber"></bdi></span></div><div class="money-row"><strong id="money"></strong><span id="gain" class="gain" dir="ltr" aria-hidden="true"></span></div><span id="income"></span></section><nav class="views" aria-label="أقسام الحي"><button id="propertiesButton" aria-controls="propertiesView" aria-pressed="true">العقارات</button><button id="servicesButton" aria-controls="servicesView" aria-pressed="false">الخدمات</button></nav>
 <section id="propertiesView" aria-labelledby="propertiesButton"><div class="city" id="city"></div><p id="offline"></p><div id="cards"></div></section>
-<section id="servicesView" aria-labelledby="servicesButton" hidden><div class="city" id="serviceCity"></div><div class="coverage-list"><div class="metric health"><label for="healthMeter"><span aria-hidden="true">🏥</span> <span id="healthLabel"></span></label><bdi id="healthPercent" dir="ltr"></bdi><progress id="healthMeter" max="100"></progress></div><div class="metric fire"><label for="fireMeter"><span aria-hidden="true">🔥</span> <span id="fireLabel"></span></label><bdi id="firePercent" dir="ltr"></bdi><progress id="fireMeter" max="100"></progress></div><div class="metric security"><label for="securityMeter"><span aria-hidden="true">🛡️</span> <span id="securityLabel"></span></label><bdi id="securityPercent" dir="ltr"></bdi><progress id="securityMeter" max="100"></progress></div></div><p id="serviceSummary"></p><div id="serviceCards"></div></section><footer><button id="reset"></button><small>V1.5</small></footer></main><script>
+<section id="servicesView" aria-labelledby="servicesButton" hidden><div class="city" id="serviceCity"></div><div class="coverage-list"><div class="metric health"><label for="healthMeter"><span aria-hidden="true">🏥</span> <span id="healthLabel"></span></label><bdi id="healthPercent" dir="ltr"></bdi><progress id="healthMeter" max="100"></progress></div><div class="metric fire"><label for="fireMeter"><span aria-hidden="true">🔥</span> <span id="fireLabel"></span></label><bdi id="firePercent" dir="ltr"></bdi><progress id="fireMeter" max="100"></progress></div><div class="metric security"><label for="securityMeter"><span aria-hidden="true">🛡️</span> <span id="securityLabel"></span></label><bdi id="securityPercent" dir="ltr"></bdi><progress id="securityMeter" max="100"></progress></div></div><p id="serviceSummary"></p><div id="serviceCards"></div></section><footer><small>V1.6</small></footer></main><script>
 const P=[['house','بيت إيجار','Rental house',0,1,5,60],['flat','عمارة سكنية','Apartments',500,5,3,750],['shop','محل تجاري','Shop',2000,15,3,3000],['hotel','فندق','Hotel',10000,60,3,15000]], key='ak-real-estate-v1';const fresh=()=>({money:0,serviceLevels:[0,0,0],levels:[1,0,0,0],time:Date.now(),clockStart:Date.now(),lang:'ar'});let s=fresh();try{let v=JSON.parse(localStorage.getItem(key));if(v&&Number.isFinite(v.money)&&v.money>=0&&Array.isArray(v.levels)&&v.levels.length===4&&v.levels.every((x,i)=>Number.isInteger(x)&&x>=0&&x<=P[i][5])&&v.levels[0]>=1&&Number.isFinite(v.time))s=v}catch(e){}if (!Number.isFinite(s.clockStart)) s.clockStart = Date.now();
 const $=id=>document.getElementById(id),ar=()=>s.lang!=='en',t=(a,b)=>ar()?a:b,fmt=n=>Math.floor(n).toLocaleString('en-US')+' $',income=()=>P.reduce((a,p,i)=>a+p[4]*s.levels[i],0),cost=i=>s.levels[i]===0?P[i][3]:Math.round(P[i][6]*1.8**(s.levels[i]-1));const services = [
   {id:'police', names:['مخفر الشرطة','Police station'], prices:[2500,7500,18000], fees:[250,650,1400], capacity:[60,150,300]},
@@ -52,6 +55,49 @@ function tick() {
   return s.money - before;
 }
 let offline = tick();
+s.musicEnabled ??= true;
+s.effectsEnabled ??= true;
+const music = new Audio();
+music.preload = 'none';
+music.src = 'game-music.mp3';
+music.loop = true;
+music.volume = 0.32;
+let interacted = false;
+function syncMusic() {
+  if (interacted && s.musicEnabled && !document.hidden) {
+    if (music.paused) music.play().catch(() => {});
+  } else music.pause();
+}
+for (const event of ['click','keydown']) {
+  document.addEventListener(event, () => { interacted = true; syncMusic(); });
+}
+document.addEventListener('visibilitychange', syncMusic);
+window.addEventListener('pagehide', () => music.pause());
+window.addEventListener('pageshow', syncMusic);
+let audioContext;
+function buildingSound(upgrade) {
+  const Context = window.AudioContext || window.webkitAudioContext;
+  if (!s.effectsEnabled || !Context) return;
+  audioContext ??= new Context();
+  audioContext.resume().then(() => {
+    if (!s.effectsEnabled || document.hidden) return;
+    const notes = upgrade ? [392,494,587] : [660,880];
+    notes.forEach((pitch,i) => {
+      const start = audioContext.currentTime + i * 0.08;
+      const tone = audioContext.createOscillator();
+      const gain = audioContext.createGain();
+      tone.frequency.value = pitch;
+      gain.gain.setValueAtTime(0.001,start);
+      gain.gain.exponentialRampToValueAtTime(0.09,start+0.01);
+      gain.gain.exponentialRampToValueAtTime(0.001,start+0.19);
+      tone.connect(gain).connect(audioContext.destination);
+      tone.start(start);
+      tone.stop(start+0.2);
+    });
+  }).catch(() => {});
+}
+$('musicSwitch').onchange = e => { s.musicEnabled = e.target.checked; save(); syncMusic(); };
+$('effectsSwitch').onchange = e => { s.effectsEnabled = e.target.checked; save(); };
 function save(){try{localStorage.setItem(key,JSON.stringify(s))}catch(e){}}const weekdays = {
   ar: new Intl.DateTimeFormat('ar-SY', {weekday:'long', timeZone:'UTC'}),
   en: new Intl.DateTimeFormat('en-CA', {weekday:'long', timeZone:'UTC'})
@@ -153,6 +199,7 @@ function renderServices() {
       s.money -= service.prices[level];
       s.serviceLevels[i]++;
       save();
+      buildingSound(level > 0);
       render();
     };
     card.append(image,info,button);
@@ -180,8 +227,15 @@ function render(){
   document.documentElement.lang=ar()?'ar':'en';document.documentElement.dir=ar()?'rtl':'ltr';$('title').textContent=t('عقاراتي','My Properties');$('settings').textContent='⚙ '+t('الإعدادات','Settings');
 $('panelTitle').textContent=t('الإعدادات','Settings');
 $('languageLabel').textContent=t('اللغة','Language');
-$('done').textContent=t('تم','Done');
-$('lang').value=ar()?'ar':'en';$('cashLabel').textContent=t('الرصيد المتاح','Available balance');$('reset').textContent=t('إعادة تعيين اللعبة','Reset game');$('offline').textContent=offline>=1?t('أرباح الغياب: ','Offline earnings: ')+fmt(offline):'';$('city').replaceChildren();$('cards').replaceChildren();P.forEach((p,i)=>{let l=s.levels[i],src=('fitted/'+p[0])+Math.max(1,l)+'.png',img=new Image();img.src=src;img.alt=p[ar()?1:2];if(!l)img.className='locked';$('city').append(img);let card=document.createElement('article'),pic=new Image();pic.src=src;pic.alt=img.alt;let info=document.createElement('div');let title=document.createElement('b');title.textContent=img.alt;let sub=document.createElement('small');if (l) {
+$('exitGame').textContent=t('إغلاق','Close');
+$('exitGame').style.fontSize='1rem';
+$('exitGame').title=t('العودة إلى الألعاب','Return to games');
+$('closePanel').setAttribute('aria-label',t('إغلاق الإعدادات','Close settings'));
+$('musicLabel').textContent=t('الموسيقى','Music');
+$('effectsLabel').textContent=t('المؤثرات الصوتية','Sound effects');
+$('musicSwitch').checked=s.musicEnabled;
+$('effectsSwitch').checked=s.effectsEnabled;
+$('lang').value=ar()?'ar':'en';$('cashLabel').textContent=t('الرصيد المتاح','Available balance');$('reset').textContent=t('إعادة اللعبة من البداية','Restart game');$('offline').textContent=offline>=1?t('أرباح الغياب: ','Offline earnings: ')+fmt(offline):'';$('city').replaceChildren();$('cards').replaceChildren();P.forEach((p,i)=>{let l=s.levels[i],src=('fitted/'+p[0])+Math.max(1,l)+'.png',img=new Image();img.src=src;img.alt=p[ar()?1:2];if(!l)img.className='locked';$('city').append(img);let card=document.createElement('article'),pic=new Image();pic.src=src;pic.alt=img.alt;let info=document.createElement('div');let title=document.createElement('b');title.textContent=img.alt;let sub=document.createElement('small');if (l) {
   const level = document.createElement('span');
   level.className = 'level';
   level.textContent = t('المستوى ', 'Level ') + l;
@@ -194,12 +248,18 @@ $('lang').value=ar()?'ar':'en';$('cashLabel').textContent=t('الرصيد الم
 } else {
   sub.textContent = t('غير مملوك','Not owned');
 }
-info.append(title,sub);let btn=document.createElement('button');btn.id='buy'+i;if(l===p[5])btn.className='crowned';btn.onclick=()=>{tick();let c=cost(i);if(s.levels[i]<p[5]&&s.money>=c){s.money-=c;s.levels[i]++;save();render()}};card.append(pic,info,btn);$('cards').append(card)});refresh()}function refresh(){updateClock();
+info.append(title,sub);let btn=document.createElement('button');btn.id='buy'+i;if(l===p[5])btn.className='crowned';btn.onclick=()=>{tick();let c=cost(i);if(s.levels[i]<p[5]&&s.money>=c){s.money-=c;s.levels[i]++;save();render();buildingSound(l > 0)}};card.append(pic,info,btn);$('cards').append(card)});refresh()}function refresh(){updateClock();
 services.forEach((service,i) => {
   const level = s.serviceLevels[i];
   $('serviceBuy'+i).disabled = level === 3 || s.money < service.prices[level];
 });$('money').textContent=fmt(s.money);$('income').textContent=t('الدخل: ','Income: ')+fmt(income())+t(' / ثانية',' / sec');P.forEach((p,i)=>{let b=$('buy'+i),l=s.levels[i];b.disabled=l>=p[5]||s.money<cost(i);b.textContent=l>=p[5]?'👑 '+t('أقصى مستوى','Max level'):t(l?'تطوير':'شراء',l?'Upgrade':'Buy')+' · '+fmt(cost(i))})}$('settings').onclick=()=>$('panel').showModal();
-$('lang').onchange=()=>{s.lang=$('lang').value;save();render()};$('reset').onclick=()=>{if(confirm(t('حذف كل التقدم؟','Delete all progress?'))){let lang=s.lang;s=fresh();s.lang=lang;offline=0;save();render()}};render();save();setInterval(()=>{tick();refresh()},250);setInterval(save,3000);
+$('lang').onchange=()=>{s.lang=$('lang').value;save();render()};$('reset').onclick=()=>{if(confirm(t('حذف كل التقدم؟','Delete all progress?'))){const {lang,musicEnabled,effectsEnabled}=s;
+s={...fresh(),lang,musicEnabled,effectsEnabled};
+offline=0;
+selectView(false);
+save();
+render();
+$('panel').close()}};render();save();setInterval(()=>{tick();refresh()},250);setInterval(save,3000);
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 setInterval(() => {
   if (document.hidden || reducedMotion.matches) return;
